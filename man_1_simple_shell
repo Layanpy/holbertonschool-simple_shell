@@ -1,0 +1,81 @@
+.TH HSH 1 "December 2026" "hsh 1.0" "Simple Shell Manual"
+.SH NAME
+hsh \- simple UNIX command interpreter
+.SH SYNOPSIS
+.B hsh
+.SH DESCRIPTION
+.B hsh
+reads lines from the standard input and executes the commands they contain.
+Each line holds one command, followed by its arguments, separated by spaces
+or tabs.
+.PP
+If the standard input is a terminal,
+.B hsh
+runs in interactive mode: it displays the prompt
+.B ($)
+and waits for a command. Otherwise it reads and executes every line without
+displaying a prompt.
+.SS Command search
+If the command contains a slash, it is used as the path of the program.
+Otherwise the program is searched for in each directory listed in the
+.B PATH
+environment variable. No process is created if the program is not found.
+.SS Builtins
+.TP
+.B exit
+Exit the shell with the status of the last command.
+.TP
+.B env
+Print the current environment.
+.SS Signals
+In interactive mode, Ctrl+C does not quit the shell. Ctrl+D (end-of-file)
+does.
+.SH ENVIRONMENT
+.TP
+.B PATH
+Colon-separated list of directories in which to look for commands.
+.SH EXIT STATUS
+.B hsh
+returns the exit status of the last command executed, or:
+.TP
+.B 0
+No command was executed.
+.TP
+.B 126
+The command was found but could not be executed.
+.TP
+.B 127
+The command was not found.
+.TP
+.B 128+n
+The command was terminated by signal n.
+.SH EXAMPLES
+Interactive mode:
+.PP
+.nf
+.RS
+$ ./hsh
+($) /bin/ls
+AUTHORS README.md hsh main.c shell.h
+($) exit
+.RE
+.fi
+.PP
+Non-interactive mode:
+.PP
+.nf
+.RS
+$ echo "ls -l" | ./hsh
+.RE
+.fi
+.SH BUGS
+Quotes, variables, pipes, redirections, wildcards, comments and command
+separators are not supported.
+.SH SEE ALSO
+.BR sh (1),
+.BR execve (2),
+.BR fork (2),
+.BR wait (2),
+.BR environ (7)
+.SH AUTHORS
+See the AUTHORS file.
